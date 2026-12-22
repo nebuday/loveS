@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для моей любимой S от M</title>
+<meta name="claude:search" content="Розовая романтическая страничка-открытка с плюшевыми мишками. Можно обнимать мишку и открывать тёплые послания.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffd9e6;--card:#fff5f8;--ink:#7a2448;--hot:#e0467c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#3a1426;--card:#54203a;--ink:#ffdbe8;--hot:#ff7fab}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#3a1426;--card:#54203a;--ink:#ffdbe8;--hot:#ff7fab}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.25) 12%,transparent 13%) 0 0/48px 48px;color:var(--ink);font:500 18px/1.6 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:32px 20px}
+h1{font:400 clamp(2.4rem,10vw,4rem)/1.3 Pacifico,cursive;color:var(--hot);margin:8px 0}
+h2{font:400 1.8rem Pacifico,cursive;margin:48px 0 12px}
+#big{background:none;border:0;cursor:pointer;width:min(260px,70vw);padding:0;transition:transform .25s}
+#big:active{transform:scale(1.1,.92)}
+svg{width:100%;display:block}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.row button{flex:1 1 150px;background:var(--card);color:var(--ink);border:3px dashed var(--hot);border-radius:28px;padding:12px;font:800 1rem Nunito,sans-serif;cursor:pointer}
+.row svg{width:80px;margin:0 auto 8px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#note{background:var(--card);border-radius:28px;padding:20px;margin-top:16px;min-height:96px}
+.h{position:fixed;bottom:0;font-size:28px;color:var(--hot);pointer-events:none;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-90vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.h{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Моя любимая S</h1>
+<p>Этот мишка передаёт тебе мои объятия. Нажми на него.</p>
+<button id="big" aria-label="Обнять мишку">
+<svg viewBox="0 0 200 210">
+<symbol id="bear" viewBox="0 0 200 210">
+<g fill="#c98a68"><circle cx="52" cy="42" r="30"/><circle cx="148" cy="42" r="30"/><ellipse cx="100" cy="166" rx="62" ry="42"/><circle cx="48" cy="190" r="20"/><circle cx="152" cy="190" r="20"/><ellipse cx="100" cy="92" rx="76" ry="68"/></g>
+<g fill="#ffb3cb"><circle cx="52" cy="42" r="16"/><circle cx="148" cy="42" r="16"/><circle cx="55" cy="112" r="12"/><circle cx="145" cy="112" r="12"/></g>
+<ellipse cx="100" cy="116" rx="32" ry="25" fill="#ffe8d6"/>
+<g fill="#4a2432"><circle cx="70" cy="86" r="8"/><circle cx="130" cy="86" r="8"/><ellipse cx="100" cy="105" rx="11" ry="8"/></g>
+<path d="M86 122q7 10 14 0q7 10 14 0" fill="none" stroke="#4a2432" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 192C60 168 70 140 88 146q9 3 12 11q3-8 12-11c18-6 28 22-12 46Z" fill="#e0467c"/>
+</symbol>
+<use href="#bear"/>
+</svg>
+</button>
+<p id="count" aria-live="polite">Объятий пока: 0</p>
+
+<h2>Выбери мишку</h2>
+<div class="row">
+<button data-t="Ты — самое тёплое, что есть у меня♡."><svg viewBox="0 0 200 210"><use href="#bear"/></svg>Когда грустно</button>
+<button data-t="Я думаю о тебе прямо сейчас. И чуть позже тоже буду♡."><svg viewBox="0 0 200 210"><use href="#bear"/></svg>Когда скучаешь</button>
+<button data-t="Твоя улыбка — моё любимое чудо. Улыбайся почаще!"><svg viewBox="0 0 200 210"><use href="#bear"/></svg>Просто так</button>
+</div>
+<div id="note" aria-live="polite">Здесь появится послание для тебя 💌</div>
+<h2>Я тебя люблю ♥</h2>
+</main>
+<script>
+let n=0;
+function hearts(){for(let i=0;i<8;i++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.left=Math.random()*92+'vw';h.style.animationDelay=Math.random()*.5+'s';document.body.append(h);setTimeout(()=>h.remove(),3000)}}
+big.onclick=()=>{count.textContent='Объятий: '+(++n);hearts()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{note.textContent=b.dataset.t;hearts()});
+</script>
+</body>
+</html>
