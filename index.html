@@ -58,7 +58,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 </main>
 <script>
 let n=0;
-function hearts(){for(let i=0;i<8;i++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.left=Math.random()*92+'vw';h.style.animationDelay=Math.random()*.5+'s';document.body.append(h);setTimeout(()=>h.remove(),3000)}}
+function hearts(){for(let i=0;i<8;i++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.left=Math.random()*92+'vw';h.style.animationDelay=Math.random()*.10+'s';document.body.append(h);setTimeout(()=>h.remove(),3000)}}
 big.onclick=()=>{count.textContent='Объятий: '+(++n);hearts()};
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{note.textContent=b.dataset.t;hearts()});
 </script>
